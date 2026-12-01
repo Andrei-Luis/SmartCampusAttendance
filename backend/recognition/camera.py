@@ -1,7 +1,7 @@
 import cv2
 from face_detection import detectFaces
 
-videoCapture = cv2.VideoCapture(2)
+videoCapture = cv2.VideoCapture(1)
 
 while True:
     ret, frame = videoCapture.read()
