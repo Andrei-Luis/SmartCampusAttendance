@@ -1,7 +1,13 @@
+import sys
+from pathlib import Path
 import cv2
-from face_detection import detectFaces
 
-videoCapture = cv2.VideoCapture(1)
+projectRoot = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(projectRoot))
+
+from backend.recognition.face_detection import detectFaces
+
+videoCapture = cv2.VideoCapture(2)
 
 while True:
     ret, frame = videoCapture.read()
@@ -16,8 +22,8 @@ while True:
 
     cv2.imshow("CameraOutput", displayFrame)
 
-    if cv2.waitKey(1) == ord('q'):
+    if cv2.waitKey(1) == ord("q"):
         break
 
 videoCapture.release()
-cv2.destroyAllWindows()    
+cv2.destroyAllWindows()

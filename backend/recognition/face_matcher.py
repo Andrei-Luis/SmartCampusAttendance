@@ -1,13 +1,19 @@
 import face_recognition
 import numpy as np
 
-def matchFace(knownFaceEncodings, faceEncoding, tolerance=0.6):
-    if len(knownFaceEncodings) == 0:
-        return None
 
-    faceDistance = face_recognition.face_distance(knownFaceEncodings, faceEncoding)
+def matchFace(knownFaceEncodings, faceEncoding, knownFaceNames):
 
-    bestMatchIndex = np.argmin(faceDistance)
+    matches = face_recognition.compare_faces(knownFaceEncodings, faceEncoding)
 
-    if  faceDistance[bestMatchIndex] <= tolerance:
-        return bestMatchIndex
+    name = "Unknown"
+
+    faceDistances = face_recognition.face_distance(knownFaceEncodings, faceEncoding)
+
+    if len(faceDistances) > 0:
+        bestMatchIndex = np.argmin(faceDistances)
+
+        if matches[bestMatchIndex]:
+            name = knownFaceNames[bestMatchIndex]
+
+    return name
